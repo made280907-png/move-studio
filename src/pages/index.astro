@@ -2,13 +2,18 @@
 import Marco from '../layouts/Marco.astro';
 import Portada from '../components/Portada.astro';
 import Bloque from '../components/Bloque.astro';
+import Selector from '../components/Selector.astro';
 import paginas from '../datos/paginas.json';
 const pagina = paginas.inicio;
 ---
 <Marco titulo={pagina.titulo} descripcion={pagina.descripcion}>
   <Portada pagina={pagina} />
-  <div class="bloques">
+  <div class="inicio">
     <Bloque bloque={pagina.bloques[0]} />
+    <Selector />
     <Bloque bloque={pagina.bloques[1]} />
   </div>
 </Marco>
+<style>
+  .inicio {display:grid;gap:16px;padding-bottom:45px}
+</style>
