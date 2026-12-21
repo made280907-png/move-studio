@@ -1,0 +1,46 @@
+---
+import paginas from '../datos/paginas.json';
+import Boton from './Boton.astro';
+const estilos = paginas.clases.bloques.slice(0,3);
+---
+<section class="selector" aria-label="Selector de clases">
+  <div class="opciones" role="group" aria-label="Elige un estilo" hidden>
+    {estilos.map((item,i) => <button type="button" aria-pressed={i === 0 ? 'true':'false'} aria-controls="detalle">
+      <span aria-hidden="true">0{i+1}</span>{item.titulo}
+    </button>)}
+  </div>
+  <div id="detalle" aria-live="polite" aria-atomic="true">
+    {estilos.map(item => {
+      const [nivel, texto] = item.texto.split(' · ');
+      return <article><strong>{nivel}</strong><h3>{item.titulo}</h3><p>{texto}</p></article>
+    })}
+  </div>
+  <Boton texto="Preparar mi primera clase" enlace="/primera-clase/" />
+</section>
+<script>
+  const grupo = document.querySelector<HTMLElement>('.selector .opciones')!;
+  const botones = grupo.querySelectorAll('button');
+  const fichas = document.querySelectorAll<HTMLElement>('#detalle article');
+  function elegir(indice: number) {
+    botones.forEach((boton,i) => {
+      boton.setAttribute('aria-pressed', String(i === indice));
+      fichas[i].hidden = i !== indice;
+    });
+  }
+  botones.forEach((boton,i) => boton.addEventListener('click', () => elegir(i)));
+  elegir(0);
+  grupo.hidden = false;
+</script>
+<style>
+  .selector {background:var(--grafito);padding:clamp(18px,3vw,36px);border-top:4px solid var(--pulso)}
+  .opciones {display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+  button {background:var(--tinta);color:white;border:1px solid var(--humo);font:400 24px Anton,sans-serif;cursor:pointer;text-align:left;padding:12px 18px}
+  button:hover {border-color:var(--pulso)}
+  button[aria-pressed=true] {background:var(--pulso);color:var(--tinta);border-color:transparent}
+  button span {font:700 14px 'DM Sans',sans-serif;margin-right:16px}
+  article {padding:26px 0}
+  strong {color:var(--pulso);letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+  h3 {font:400 clamp(36px,5vw,58px)/1.2 Anton,sans-serif;margin:8px 0}
+  p {max-width:62ch;margin:0}
+  @media(max-width:767px){.opciones{grid-template-columns:1fr}button{font-size:20px;padding:10px 14px}}
+</style>
