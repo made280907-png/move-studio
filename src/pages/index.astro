@@ -1,0 +1,14 @@
+---
+import Marco from '../layouts/Marco.astro';
+import Portada from '../components/Portada.astro';
+import Bloque from '../components/Bloque.astro';
+import paginas from '../datos/paginas.json';
+const pagina = paginas.inicio;
+---
+<Marco titulo={pagina.titulo} descripcion={pagina.descripcion}>
+  <Portada pagina={pagina} />
+  <div class="bloques">
+    <Bloque bloque={pagina.bloques[0]} />
+    <Bloque bloque={pagina.bloques[1]} />
+  </div>
+</Marco>

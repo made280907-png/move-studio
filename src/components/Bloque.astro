@@ -1,0 +1,9 @@
+---
+const { bloque } = Astro.props;
+---
+<section class:list={['bloque', bloque.accion && 'con-accion']}>
+  <h2>{bloque.titulo}</h2>
+  <p>{bloque.texto}</p>
+  <slot />
+  {bloque.accion && <a class="enlace" href={bloque.accion.ruta}>{bloque.accion.texto} <span aria-hidden="true">↗</span></a>}
+</section>

@@ -1,0 +1,134 @@
+{
+  "inicio": {
+    "h1": "El ritmo empieza contigo.",
+    "titulo": "Inicio | MOVE STUDIO",
+    "descripcion": "Danza urbana para aprender, soltar el cuerpo y moverte en grupo.",
+    "imagen": "/images/hero.jpeg",
+    "alt": "Bailarines con sudaderas granate ensayan un paso con los brazos en alto.",
+    "accion": {
+      "texto": "Explorar clases",
+      "ruta": "/clases/"
+    },
+    "bloques": [
+      {
+        "titulo": "Encuentra tu estilo",
+        "texto": "Hip hop, house y popping. Explora cómo se mueve cada estilo y elige por dónde empezar.",
+        "accion": {
+          "texto": "Ver clases",
+          "ruta": "/clases/"
+        }
+      },
+      {
+        "titulo": "Así ensayamos",
+        "texto": "Probamos una idea, la bailamos en grupo y volvemos a intentarla con otra energía.",
+        "accion": {
+          "texto": "Conocer la comunidad",
+          "ruta": "/comunidad/"
+        }
+      }
+    ],
+    "ancho": 1066,
+    "alto": 1600
+  },
+  "clases": {
+    "h1": "Encuentra tu estilo.",
+    "titulo": "Clases | MOVE STUDIO",
+    "descripcion": "Elige el ritmo que más te llame la atención. Cada clase parte de una base y termina con tiempo para practicar.",
+    "imagen": "/images/work.jpeg",
+    "alt": "Cuatro bailarines posan con sudaderas granate en el salón de danza.",
+    "accion": {
+      "texto": "Ir a primera clase",
+      "ruta": "/primera-clase/"
+    },
+    "bloques": [
+      {
+        "titulo": "Hip hop",
+        "texto": "Inicial · Practica groove, rebote y cambios de peso. Combina los pasos en una frase corta.",
+        "accion": null
+      },
+      {
+        "titulo": "House",
+        "texto": "Inicial · Trabaja el jack y el footwork con cambios de dirección y pequeñas secuencias.",
+        "accion": null
+      },
+      {
+        "titulo": "Popping",
+        "texto": "Inicial e intermedio · Practica contracciones musculares, pausas y acentos al ritmo de la música.",
+        "accion": null
+      },
+      {
+        "titulo": "¿Vienes desde cero?",
+        "texto": "Empieza con Hip hop si quieres trabajar el pulso y los cambios de peso. Si prefieres pasos rápidos, prueba House.",
+        "accion": {
+          "texto": "Preparar mi primera clase",
+          "ruta": "/primera-clase/"
+        }
+      }
+    ],
+    "ancho": 1066,
+    "alto": 1600
+  },
+  "comunidad": {
+    "h1": "El movimiento se comparte.",
+    "titulo": "Comunidad | MOVE STUDIO",
+    "descripcion": "Aprendemos al bailar con otras personas, mirar cómo resuelven un paso y compartir lo que descubrimos.",
+    "imagen": "/images/crew.jpeg",
+    "alt": "El grupo posa en un escenario iluminado en rosa.",
+    "accion": {
+      "texto": "Ver cómo empezar",
+      "ruta": "/primera-clase/"
+    },
+    "bloques": [
+      {
+        "titulo": "Coreografía",
+        "texto": "Primero marcamos los tiempos. Después probamos la secuencia con música y afinamos las transiciones.",
+        "accion": null
+      },
+      {
+        "titulo": "Ensayo abierto",
+        "texto": "Cada persona propone una variación. El grupo la prueba y comenta qué cambió en el ritmo o en la intención.",
+        "accion": null
+      }
+    ],
+    "ancho": 960,
+    "alto": 1280
+  },
+  "primera": {
+    "h1": "Tu primera clase.",
+    "titulo": "Primera clase | MOVE STUDIO",
+    "descripcion": "Prepara lo esencial y elige un estilo que te dé curiosidad. Puedes empezar con los pasos básicos y avanzar a tu ritmo.",
+    "imagen": "/images/sobre-mi.jpeg",
+    "alt": "Una bailarina con sudadera granate se toma una foto frente al espejo del salón.",
+    "accion": {
+      "texto": "Ver clases iniciales",
+      "ruta": "/clases/"
+    },
+    "bloques": [
+      {
+        "titulo": "1. Elige un estilo",
+        "texto": "Revisa las fichas y empieza por una opción de nivel inicial.",
+        "accion": {
+          "texto": "Comparar estilos",
+          "ruta": "/clases/"
+        }
+      },
+      {
+        "titulo": "2. Prepara tu ropa",
+        "texto": "Usa ropa cómoda y zapatillas que te permitan girar. Lleva agua para las pausas.",
+        "accion": null
+      },
+      {
+        "titulo": "3. Sigue el pulso",
+        "texto": "Marca el paso despacio antes de probarlo con música. Si te pierdes, vuelve al ritmo base y retoma desde ahí.",
+        "accion": null
+      },
+      {
+        "titulo": "¿Necesito experiencia?",
+        "texto": "Puedes comenzar desde cero. Las fichas de nivel inicial te ayudan a elegir.",
+        "accion": null
+      }
+    ],
+    "ancho": 900,
+    "alto": 1600
+  }
+}

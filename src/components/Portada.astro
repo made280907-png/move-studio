@@ -1,0 +1,12 @@
+---
+import Boton from './Boton.astro';
+const { pagina } = Astro.props;
+---
+<section class="hero" aria-labelledby="titulo">
+  <div class="hero-texto">
+    <h1 id="titulo">{pagina.h1}</h1>
+    <p>{pagina.descripcion}</p>
+    <Boton texto={pagina.accion.texto} enlace={pagina.accion.ruta} />
+  </div>
+  <img src={pagina.imagen} alt={pagina.alt} width={pagina.ancho} height={pagina.alto} fetchpriority="high" />
+</section>

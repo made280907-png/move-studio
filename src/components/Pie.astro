@@ -1,0 +1,11 @@
+---
+import { navegacion } from '../datos/navegacion';
+---
+<footer class="pie">
+  <div class="contenedor">
+    <p>MOVE STUDIO · Danza urbana y práctica en comunidad.</p>
+    <nav aria-label="Enlaces del pie">
+      {navegacion.map(({ titulo, ruta }) => <a href={ruta}>{titulo}</a>)}
+    </nav>
+  </div>
+</footer>
