@@ -2,7 +2,15 @@
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
-const { titulo, descripcion } = Astro.props;
+const { titulo: original, descripcion: breve } = Astro.props;
+const seo = {
+  '/': ['MOVE STUDIO | Clases de danza urbana en Quito','Descubre el hip hop, el house y el popping en MOVE STUDIO. Compara estilos de danza urbana en Quito y elige cómo empezar a bailar.'],
+  '/clases/': ['Clases de hip hop, house y popping | MOVE STUDIO','Compara los niveles y movimientos de cada clase. Practica el rebote del hip hop, los pasos rápidos del house o las pausas del popping.'],
+  '/comunidad/': ['Ensayos y comunidad de danza urbana | MOVE STUDIO','Conoce cómo ensayamos en grupo en MOVE STUDIO. Compartimos pasos, probamos secuencias y aprendemos al bailar con otras personas.'],
+  '/primera-clase/': ['Cómo preparar tu primera clase de baile | MOVE STUDIO','Descubre qué llevar, cómo elegir un estilo y qué esperar de tu primera clase de danza urbana en MOVE STUDIO, aunque empieces desde cero.']
+};
+const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+const [titulo, descripcion] = seo[ruta as keyof typeof seo] ?? [original, breve];
 ---
 <!doctype html>
 <html lang="es">
@@ -10,6 +18,7 @@ const { titulo, descripcion } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descripcion} />
+    {Astro.props.error ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(ruta, Astro.site).href} />}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
