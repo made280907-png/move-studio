@@ -1,0 +1,19 @@
+name: Importar MOVE STUDIO
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/importar.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar historial y crear rama de entrega
+        run: |
+          git bundle verify MOVE-STUDIO.bundle
+          git fetch ./MOVE-STUDIO.bundle refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = '35c3655c322f8d5f418e4e3f1ea60679eed1897e'
+          git push origin FETCH_HEAD:refs/heads/entrega
